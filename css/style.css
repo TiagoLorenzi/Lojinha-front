@@ -1,0 +1,101 @@
+body {
+    background: #181a20;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    color: #e1e6ef;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#produtos {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.produto-single {
+    background: #23263a;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(44, 62, 80, 0.18);
+    padding: 24px 16px;
+    text-align: center;
+    width: 220px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.produto-single:hover {
+    box-shadow: 0 4px 32px rgba(44, 62, 80, 0.32);
+    transform: translateY(-4px) scale(1.03);
+}
+
+.produto-single img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background: #23263a;
+    box-shadow: 0 1px 8px rgba(44, 62, 80, 0.13);
+    border: 2px solid #2d3146;
+}
+
+.produto-single p {
+    font-size: 1.1em;
+    color: #bfc8e2;
+    margin: 0 0 12px 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.produto-single a {
+    display: inline-block;
+    padding: 8px 18px;
+    background: linear-gradient(90deg, #4f8cff 0%, #6c63ff 100%);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1em;
+    transition: background 0.2s, box-shadow 0.2s;
+    margin-top: auto;
+    box-shadow: 0 1px 8px rgba(44, 62, 80, 0.13);
+    border: none;
+}
+
+.produto-single a:hover {
+    background: linear-gradient(90deg, #6c63ff 0%, #4f8cff 100%);
+    box-shadow: 0 2px 16px rgba(44, 62, 80, 0.18);
+}
+
+#carrinho {
+    background: #23263a;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(44, 62, 80, 0.18);
+    padding: 24px 32px;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+#carrinho p {
+    color: #bfc8e2;
+    font-size: 1em;
+    margin: 0 0 8px 0;
+}
+
+#carrinho hr {
+    border: none;
+    border-top: 1px solid #2d3146;
+    margin: 8px 0;
+}

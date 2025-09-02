@@ -1,0 +1,186 @@
+<html>
+
+<head>
+    <title>Lojinha Online</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        #produtos {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2%;
+            display: flex;
+        }
+
+        #carrinho {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2%;
+            display: block;
+        }
+
+        .produto-single {
+            width: 33.3%;
+            padding: 0 20px;
+        }
+
+        .user-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 18px 32px 0 0;
+        }
+
+        .user-bar span {
+            color: #bfc8e2;
+            margin-right: 18px;
+            font-weight: 500;
+        }
+
+        .user-bar button {
+            padding: 7px 18px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #4f8cff 0%, #6c63ff 100%);
+            color: #fff;
+            border: none;
+            font-weight: 500;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-bar button:hover {
+            background: linear-gradient(90deg, #6c63ff 0%, #4f8cff 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="user-bar" id="user-bar"></div>
+    <h2>Vitrine:</h2>
+    <div id="produtos">
+    </div><!--produtos-->
+
+    <h2>Carrinho:</h2>
+    <div id="carrinho">
+    </div><!--carrinho-->
+
+    <script>
+        // Funções de login/deslogar usando localStorage
+        function getUsuarioLogado() {
+            return localStorage.getItem('usuarioLogado');
+        }
+
+        function setUsuarioLogado(usuario) {
+            localStorage.setItem('usuarioLogado', usuario);
+        }
+
+        function removerUsuarioLogado() {
+            localStorage.removeItem('usuarioLogado');
+        }
+
+        function atualizarUserBar() {
+            const userBar = document.getElementById('user-bar');
+            const usuario = getUsuarioLogado();
+            if (usuario) {
+                userBar.innerHTML = `<span>Olá, ${usuario}</span><button id="btn-logout">Sair</button>`;
+                document.getElementById('btn-logout').onclick = function () {
+                    removerUsuarioLogado();
+                    location.reload();
+                };
+            } else {
+                userBar.innerHTML = `<button id="btn-login">Entrar</button>`;
+                document.getElementById('btn-login').onclick = function () {
+                    window.location.href = "login.html";
+                };
+            }
+        }
+
+        atualizarUserBar();
+
+        const items = [
+            {
+                id: 0,
+                nome: 'camiseta',
+                img: 'camiseta.jpg',
+                quantidade: 0
+            },
+
+            {
+                id: 1,
+                nome: 'short',
+                img: 'short.jpg',
+                quantidade: 0
+            },
+
+            {
+                id: 2,
+                nome: 'sapato',
+                img: 'sapato.jpg',
+                quantidade: 0
+            },
+        ]
+
+        inicializarLoja = () => {
+            var containerProdutos = document.getElementById('produtos');
+            items.map((val) => {
+                containerProdutos.innerHTML += `
+
+                    <div class="produto-single">
+                    <img src="`+ val.img + `" />
+                    <p>`+ val.nome + `</p>
+                    <a key="`+ val.id + `" href="#">Adicionar ao carrinho!</a>
+
+                    </div>
+
+
+                    `;
+
+            })
+        }
+
+        inicializarLoja();
+
+        atualizarCarrinho = () => {
+            var containerCarrinho = document.getElementById('carrinho');
+            containerCarrinho.innerHTML = "";
+            items.map((val) => {
+                if (val.quantidade > 0) {
+                    containerCarrinho.innerHTML += `
+
+                    <p>`+ val.nome + ` | quantidade: ` + val.quantidade + `</p>
+                    <hr>
+
+
+                    `;
+                }
+
+            })
+
+        }
+
+        var links = document.getElementsByTagName('a');
+
+        for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener("click", function () {
+                let key = this.getAttribute('key');
+                items[key].quantidade++;
+                atualizarCarrinho();
+                return false;
+            })
+        }
+
+        // Se veio do login.html, salva usuário logado
+        if (window.location.search.includes("usuario=")) {
+            const usuario = new URLSearchParams(window.location.search).get("usuario");
+            if (usuario) {
+                setUsuarioLogado(usuario);
+                atualizarUserBar();
+            }
+        }
+    </script>
+</body>
+
+
+
+</html>
